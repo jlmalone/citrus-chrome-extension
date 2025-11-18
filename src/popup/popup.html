@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citrus Receipt Capture</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🍊 Citrus</h1>
+      <div class="sync-status" id="syncStatus">
+        <span id="syncBadge"></span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="receipts">Receipts</button>
+      <button class="tab" data-tab="analytics">Analytics</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Search receipts...">
+    </div>
+
+    <!-- Receipts Tab -->
+    <div class="tab-content active" id="receipts-tab">
+      <div class="quick-actions">
+        <button class="btn btn-primary" id="capturePageBtn">📄 Capture Page</button>
+        <button class="btn btn-primary" id="captureScreenBtn">📸 Screenshot</button>
+      </div>
+
+      <div class="receipts-list" id="receiptsList">
+        <p class="empty-state">No receipts yet. Capture your first receipt!</p>
+      </div>
+    </div>
+
+    <!-- Analytics Tab -->
+    <div class="tab-content" id="analytics-tab">
+      <div class="analytics-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Receipts</div>
+          <div class="stat-value" id="totalReceipts">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Amount</div>
+          <div class="stat-value" id="totalAmount">$0.00</div>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <h3>Receipts by Source</h3>
+        <div class="chart-bars" id="sourceChart"></div>
+      </div>
+
+      <div class="recent-section">
+        <h3>Recent Receipts</h3>
+        <div id="recentReceipts"></div>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" id="settings-tab">
+      <div class="settings-form">
+        <div class="form-group">
+          <label for="apiKey">Citrus API Key</label>
+          <input type="password" id="apiKey" placeholder="Enter your API key">
+        </div>
+
+        <div class="form-group">
+          <label for="apiEndpoint">API Endpoint</label>
+          <input type="text" id="apiEndpoint" placeholder="https://api.citrus.app/v1">
+        </div>
+
+        <button class="btn btn-primary" id="saveSettingsBtn">💾 Save Settings</button>
+        <button class="btn btn-secondary" id="testConnectionBtn">🔌 Test Connection</button>
+
+        <div class="sync-section">
+          <h3>Sync Options</h3>
+          <button class="btn btn-secondary" id="syncNowBtn">🔄 Sync Now</button>
+          <p class="last-sync" id="lastSync">Never synced</p>
+        </div>
+
+        <div class="email-section">
+          <h3>Email Forwarding</h3>
+          <p class="info-text">Forward receipts to: <strong id="forwardEmail">receipts@citrus.app</strong></p>
+          <button class="btn btn-secondary" id="copyEmailBtn">📋 Copy Email</button>
+        </div>
+
+        <div class="danger-zone">
+          <h3>Danger Zone</h3>
+          <button class="btn btn-danger" id="clearDataBtn">🗑️ Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

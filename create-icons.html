@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script>
+    // Generate simple citrus-themed icons
+    const sizes = [16, 32, 48, 128];
+
+    sizes.forEach(size => {
+      const canvas = document.getElementById('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Orange circle background
+      ctx.fillStyle = '#ff8c00';
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // White inner circle
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2 * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Orange segments
+      ctx.strokeStyle = '#ff8c00';
+      ctx.lineWidth = size / 20;
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(size / 2, size / 2);
+        const angle = (i * Math.PI * 2) / 6;
+        ctx.lineTo(
+          size / 2 + Math.cos(angle) * size / 2 * 0.7,
+          size / 2 + Math.sin(angle) * size / 2 * 0.7
+        );
+        ctx.stroke();
+      }
+
+      // Download image
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = url;
+        link.click();
+      });
+    });
+
+    document.body.innerHTML = '<p>Icons generated! Check your downloads.</p>';
+  </script>
+</body>
+</html>

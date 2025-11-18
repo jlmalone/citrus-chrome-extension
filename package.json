@@ -1,0 +1,17 @@
+{
+  "name": "citrus-chrome-extension",
+  "version": "1.0.0",
+  "description": "Quick receipt capture from web pages, screenshots, Amazon orders",
+  "scripts": {
+    "build": "npm run icons && tsc && npm run copy-files",
+    "icons": "node generate-icons.js",
+    "copy-files": "mkdir -p dist/popup dist/icons && cp -r public/* dist/ 2>/dev/null || true && cp manifest.json dist/ && cp -r icons/*.svg dist/icons/ 2>/dev/null || true",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {}
+}
