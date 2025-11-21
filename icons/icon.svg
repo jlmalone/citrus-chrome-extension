@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="citrusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8E53;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Orange circle background -->
+  <circle cx="64" cy="64" r="60" fill="url(#citrusGrad)"/>
+
+  <!-- Orange segments -->
+  <g stroke="white" stroke-width="3" fill="none">
+    <circle cx="64" cy="64" r="35"/>
+    <line x1="64" y1="29" x2="64" y2="99"/>
+    <line x1="29" y1="64" x2="99" y2="64"/>
+    <line x1="39" y1="39" x2="89" y2="89"/>
+    <line x1="39" y1="89" x2="89" y2="39"/>
+  </g>
+
+  <!-- Receipt icon overlay -->
+  <rect x="48" y="48" width="32" height="40" rx="2" fill="white" opacity="0.9"/>
+  <rect x="52" y="54" width="24" height="2" rx="1" fill="#FF6B35"/>
+  <rect x="52" y="60" width="20" height="2" rx="1" fill="#FF6B35"/>
+  <rect x="52" y="66" width="24" height="2" rx="1" fill="#FF6B35"/>
+  <rect x="52" y="72" width="16" height="2" rx="1" fill="#FF6B35"/>
+  <rect x="52" y="78" width="24" height="3" rx="1" fill="#FF6B35"/>
+</svg>

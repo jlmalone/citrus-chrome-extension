@@ -1,0 +1,21 @@
+{
+  "name": "citrus-chrome-extension",
+  "version": "1.0.0",
+  "description": "Quick receipt capture Chrome extension for Citrus",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "chrome-extension",
+    "receipts",
+    "citrus"
+  ],
+  "author": "Citrus",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.3.3"
+  }
+}

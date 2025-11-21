@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate PNG Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Citrus Icon Generator</h1>
+  <p>Click the buttons below to download PNG icons:</p>
+
+  <div>
+    <button onclick="generateIcon(16)">Download 16x16</button>
+    <button onclick="generateIcon(48)">Download 48x48</button>
+    <button onclick="generateIcon(128)">Download 128x128</button>
+  </div>
+
+  <div id="preview"></div>
+
+  <script>
+    function generateIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Create gradient background
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#FF6B35');
+      gradient.addColorStop(1, '#FF8E53');
+
+      // Draw orange circle
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2 - 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw orange segments
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const radius = size / 3.5;
+
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = size / 40;
+
+      // Center circle
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Segments
+      const segments = 8;
+      for (let i = 0; i < segments; i++) {
+        const angle = (Math.PI * 2 / segments) * i;
+        const x = centerX + Math.cos(angle) * radius;
+        const y = centerY + Math.sin(angle) * radius;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+
+      // Receipt overlay (for larger sizes)
+      if (size >= 48) {
+        const receiptWidth = size * 0.25;
+        const receiptHeight = size * 0.3125;
+        const receiptX = centerX - receiptWidth / 2;
+        const receiptY = centerY - receiptHeight / 2;
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fillRect(receiptX, receiptY, receiptWidth, receiptHeight);
+
+        // Receipt lines
+        ctx.fillStyle = '#FF6B35';
+        const lineHeight = size / 64;
+        const lineSpacing = size / 16;
+        const lineX = receiptX + size / 32;
+        const lineWidth = receiptWidth - size / 16;
+
+        for (let i = 0; i < 4; i++) {
+          const lineY = receiptY + size / 16 + i * lineSpacing;
+          ctx.fillRect(lineX, lineY, lineWidth * (i === 3 ? 1 : 0.8), lineHeight);
+        }
+      }
+
+      // Download
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `icon${size}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Show preview
+      const preview = document.getElementById('preview');
+      canvas.style.border = '1px solid #ccc';
+      canvas.style.margin = '10px';
+      preview.appendChild(canvas);
+    }
+  </script>
+</body>
+</html>
